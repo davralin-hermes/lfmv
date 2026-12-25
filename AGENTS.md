@@ -63,7 +63,7 @@ for GitHub code scanning, but do not set `exit-code: '1'`; vulnerability
 tracking is handled through SARIF alerts rather than blocking PRs/releases.
 
 ### Weekly scan
-`weekly-scan.yml` scans `ghcr.io/davralin/lfmv:latest` every Sunday 09:00 UTC.
+`weekly-scan.yml` scans `ghcr.io/davralin-hermes/lfmv:latest` every Sunday 09:00 UTC.
 It is independent of the release workflow and does not gate Monday's release.
 
 ### SBOM
@@ -71,7 +71,7 @@ It is independent of the release workflow and does not gate Monday's release.
 as an OCI attestation alongside the image in GHCR. Inspect with:
 
 ```sh
-docker buildx imagetools inspect ghcr.io/davralin/lfmv:main
+docker buildx imagetools inspect ghcr.io/davralin-hermes/lfmv:main
 ```
 
 ### Containerfile — HEALTHCHECK

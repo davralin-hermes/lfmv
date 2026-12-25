@@ -31,7 +31,7 @@ docker run --rm \
   -e LIDARR_API_KEY=your-api-key \
   -e IMVDB_API_KEY=your-imvdb-key \
   -v /path/to/music-videos:/music-videos \
-  ghcr.io/davralin/lfmv:latest
+  ghcr.io/davralin-hermes/lfmv:latest
 ```
 
 ### Kubernetes CronJob
@@ -49,7 +49,7 @@ spec:
         spec:
           containers:
           - name: lfmv
-            image: ghcr.io/davralin/lfmv:latest
+            image: ghcr.io/davralin-hermes/lfmv:latest
             env:
             - name: LIDARR_URL
               value: "http://lidarr.media.svc.cluster.local:8686"
@@ -81,16 +81,16 @@ Release images are tagged with the CalVer release date (`YYYY.MM.DD`) and
 [`slsa-verifier`](https://github.com/slsa-framework/slsa-verifier):
 
 ```sh
-slsa-verifier verify-image ghcr.io/davralin/lfmv:<YYYY.MM.DD> \
-  --source-uri github.com/davralin/lfmv \
+slsa-verifier verify-image ghcr.io/davralin-hermes/lfmv:<YYYY.MM.DD> \
+  --source-uri github.com/davralin-hermes/lfmv \
   --source-tag <YYYY.MM.DD>
 ```
 
 Or verify the cosign signature directly:
 
 ```sh
-cosign verify ghcr.io/davralin/lfmv:<YYYY.MM.DD> \
-  --certificate-identity-regexp '^https://github.com/davralin/lfmv/' \
+cosign verify ghcr.io/davralin-hermes/lfmv:<YYYY.MM.DD> \
+  --certificate-identity-regexp '^https://github.com/davralin-hermes/lfmv/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -135,7 +135,7 @@ Video metadata (info.json) and thumbnails are embedded inside the `.mkv` contain
 Requires [uv](https://github.com/astral-sh/uv).
 
 ```sh
-git clone https://github.com/davralin/lfmv
+git clone https://github.com/davralin-hermes/lfmv
 cd lfmv
 uv sync
 
